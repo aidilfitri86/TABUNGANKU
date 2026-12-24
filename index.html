@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TABUNGANKU - Smart Family Savings • Belajar Menabung Sejak Dini</title>
+  <!-- Google Fonts: Nunito & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FBF8F3',
+            slateDeep: '#1E293B',
+            royal: '#2563EB',
+            emeraldBrand: '#10B981',
+            coral: '#F43F5E',
+            ochre: '#F59E0B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Full Page Blogger Override */
+    #tabunganku-root {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background-color: #FBF8F3;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.10) 0px, transparent 45%),
+        radial-gradient(at 100% 0%, rgba(37, 99, 235, 0.09) 0px, transparent 45%),
+        radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.10) 0px, transparent 45%),
+        radial-gradient(at 0% 100%, rgba(244, 63, 94, 0.07) 0px, transparent 45%);
+      overflow-y: auto;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display {
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* Claymorphism / Soft-3D Surfaces */
+    .clay-card {
+      background: #FFFFFF;
+      border-radius: 1.5rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 14px 28px -8px rgba(30, 41, 59, 0.08),
+        0 4px 10px -2px rgba(30, 41, 59, 0.04),
+        inset 0 -4px 0 rgba(226, 232, 240, 0.65),
+        inset 0 2px 0 rgba(255, 255, 255, 1);
+    }
+
+    .clay-card-soft {
+      background: #FFFDF9;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      box-shadow:
+        0 8px 20px -6px rgba(30, 41, 59, 0.06),
+        inset 0 -3px 0 rgba(226, 232, 240, 0.5);
+    }
+
+    /* Soft-3D Hero Cards */
+    .clay-hero-blue {
+      background: linear-gradient(135deg, #2563EB 0%, #3B82F6 55%, #1D4ED8 100%);
+      border-radius: 1.75rem;
+      box-shadow:
+        0 20px 35px -10px rgba(37, 99, 235, 0.35),
+        inset 0 -6px 0 rgba(29, 78, 216, 0.55),
+        inset 0 3px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .clay-hero-emerald {
+      background: linear-gradient(135deg, #10B981 0%, #059669 60%, #047857 100%);
+      border-radius: 1.75rem;
+      box-shadow:
+        0 20px 35px -10px rgba(16, 185, 129, 0.35),
+        inset 0 -6px 0 rgba(4, 120, 87, 0.55),
+        inset 0 3px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* Tactile 3D Buttons */
+    .clay-btn-emerald {
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      box-shadow: 0 8px 16px -4px rgba(16, 185, 129, 0.38), inset 0 -3px 0 rgba(4, 120, 87, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    }
+    .clay-btn-blue {
+      background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+      box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.38), inset 0 -3px 0 rgba(29, 78, 216, 0.6), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    }
+    .clay-btn-coral {
+      background: linear-gradient(180deg, #FB7185 0%, #F43F5E 100%);
+      box-shadow: 0 8px 16px -4px rgba(244, 63, 94, 0.35), inset 0 -3px 0 rgba(190, 18, 60, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    }
+    .clay-btn-gold {
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+      box-shadow: 0 8px 16px -4px rgba(245, 158, 11, 0.38), inset 0 -3px 0 rgba(180, 83, 9, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* Soft Input Style */
+    .clay-input {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 1rem;
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.03);
+      transition: all 0.2s ease;
+    }
+    .clay-input:focus {
+      background: #FFFFFF;
+      border-color: #10B981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+      outline: none;
+    }
+
+    /* Custom Scrollbar */
+    #tabunganku-root::-webkit-scrollbar { width: 6px; height: 6px; }
+    #tabunganku-root::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    #tabunganku-root::-webkit-scrollbar-track { background: transparent; }
+
+    /* Animations */
+    .fade-in { animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-ivory m-0 p-0">
+
+  <!-- Thumbnail Postingan Blogger Tersembunyi -->
+  <div style="display:none;">
+    <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800&q=80" alt="TABUNGANKU Smart Family Savings" />
+  </div>
+
+  <!-- Root Container Full Page -->
+  <div id="tabunganku-root">
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[100010] flex flex-col gap-2.5 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Custom Modal Container -->
+    <div id="modal-backdrop" class="hidden fixed inset-0 z-[100005] bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4">
+      <div id="modal-content" class="clay-card w-full max-w-md overflow-hidden fade-in"></div>
+    </div>
+
+    <!-- Global Loading Overlay -->
+    <div id="loading-overlay" class="hidden fixed inset-0 z-[100008] bg-ivory/80 backdrop-blur-xs flex flex-col items-center justify-center gap-3">
+      <div class="w-11 h-11 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+      <p class="text-sm font-bold text-slate-700" id="loading-text">Memuat data...</p>
+    </div>
+
+    <!-- Main App Dynamic Content -->
+    <div id="app-mount" class="min-h-full w-full"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI STATIS APLIKASI
+    // =========================================================================
+    const IS_PREVIEW = false;
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbxdpp0XlrFTfy7C3crw9tHx0J5v9yfDsTUBqK13co6YctWKzYw_rcf5H9WStLi1ygPd/exec";
+
+    // =========================================================================
+    // KONSTANTA & STATE APLIKASI
+    // =========================================================================
+    const STORAGE_SESSION_KEY = "tabunganku_session_v2";
+    const STORAGE_DB_KEY = "tabunganku_preview_db_v2";
+
+    const BADGE_PRESETS = [
+      { id: 'star', icon: 'star', label: 'Bintang Rajin' },
+      { id: 'trophy', icon: 'trophy', label: 'Juara Menabung' },
+      { id: 'award', icon: 'award', label: 'Pencapai Target' },
+      { id: 'flame', icon: 'flame', label: 'Konsisten 7 Hari' },
+      { id: 'gem', icon: 'gem', label: 'Kolektor Koin' },
+      { id: 'heart', icon: 'heart', label: 'Anak Hebat' },
+    ];
+
+    const state = {
+      session: null,
+      activeTab: 'dashboard',
+      db: {
+        familyProfile: { nama_keluarga: 'Keluarga Ceria', motto: 'Menabung Ceria, Impian Jadi Nyata!', foto_keluarga: '' },
+        users: [],
+        transactions: [],
+        badges: []
+      },
+      filters: {
+        childId: 'ALL',
+        type: 'ALL',
+        status: 'ALL'
+      },
+      chartInstances: {}
+    };
+
+    // =========================================================================
+    // ILUSTRASI SVG KELUARGA & ANAK (CUSTOM AVATAR PRESETS)
+    // =========================================================================
+    const AVATAR_PRESETS = [
+      { id: 'family_muslim', label: 'Keluarga' },
+      { id: 'kids_duo', label: 'Kakak & Adik' },
+      { id: 'girl_hijab', label: 'Anak Perempuan' },
+      { id: 'boy_peci', label: 'Anak Laki-laki' }
+    ];
+
+    function getIllustrationSVG(preset = 'family_muslim') {
+      switch (preset) {
+        case 'girl_hijab':
+          return `
+            <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bgGirl" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FCE7F3"/><stop offset="100%" stop-color="#D1FAE5"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" rx="24" fill="url(#bgGirl)"/>
+              <!-- Hijab Belakang -->
+              <path d="M22 60 C22 25, 78 25, 78 60 L82 88 C68 96, 32 96, 18 88 Z" fill="#EC4899"/>
+              <!-- Baju -->
+              <path d="M26 84 C34 74, 66 74, 74 84 L78 100 L22 100 Z" fill="#10B981"/>
+              <!-- Inner Hijab -->
+              <ellipse cx="50" cy="49" rx="22" ry="23" fill="#818CF8"/>
+              <!-- Wajah -->
+              <ellipse cx="50" cy="52" rx="18" ry="19" fill="#FDE2C8"/>
+              <!-- Pipi Merona -->
+              <circle cx="38" cy="57" r="3.2" fill="#FDA4AF" opacity="0.65"/>
+              <circle cx="62" cy="57" r="3.2" fill="#FDA4AF" opacity="0.65"/>
+              <!-- Mata -->
+              <circle cx="43" cy="50" r="2.8" fill="#1E293B"/>
+              <circle cx="44" cy="49" r="1" fill="#FFFFFF"/>
+              <circle cx="57" cy="50" r="2.8" fill="#1E293B"/>
+              <circle cx="58" cy="49" r="1" fill="#FFFFFF"/>
+              <!-- Senyum -->
+              <path d="M44 59 Q50 65 56 59" stroke="#9F1239" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <!-- Lipatan Hijab Depan -->
+              <path d="M30 68 Q50 78 70 68 L74 80 Q50 90 26 80 Z" fill="#DB2777"/>
+            </svg>`;
+        case 'boy_peci':
+          return `
+            <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bgBoy" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#DBEAFE"/><stop offset="100%" stop-color="#D1FAE5"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" rx="24" fill="url(#bgBoy)"/>
+              <!-- Baju Koko -->
+              <path d="M22 86 C32 74, 68 74, 78 86 L82 100 L18 100 Z" fill="#10B981"/>
+              <path d="M43 76 L50 86 L57 76 Z" fill="#F59E0B"/>
+              <!-- Telinga -->
+              <circle cx="30" cy="54" r="5" fill="#FCD5B5"/>
+              <circle cx="70" cy="54" r="5" fill="#FCD5B5"/>
+              <!-- Wajah -->
+              <ellipse cx="50" cy="54" rx="20" ry="20" fill="#FDE2C8"/>
+              <!-- Peci -->
+              <path d="M29 44 C29 22, 71 22, 71 44 Z" fill="#10B981"/>
+              <rect x="28" y="38" width="44" height="8" rx="4" fill="#F59E0B"/>
+              <!-- Pipi -->
+              <circle cx="38" cy="59" r="3.2" fill="#FDA4AF" opacity="0.6"/>
+              <circle cx="62" cy="59" r="3.2" fill="#FDA4AF" opacity="0.6"/>
+              <!-- Mata -->
+              <circle cx="43" cy="53" r="2.8" fill="#1E293B"/>
+              <circle cx="44" cy="52" r="1" fill="#FFFFFF"/>
+              <circle cx="57" cy="53" r="2.8" fill="#1E293B"/>
+              <circle cx="58" cy="52" r="1" fill="#FFFFFF"/>
+              <!-- Senyum -->
+              <path d="M43 62 Q50 68 57 62" stroke="#9A3412" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            </svg>`;
+        case 'kids_duo':
+          return `
+            <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bgDuo" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ECFDF5"/><stop offset="100%" stop-color="#FEF3C7"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" rx="24" fill="url(#bgDuo)"/>
+              <!-- Anak Laki-laki (Kiri) -->
+              <path d="M12 86 C18 76, 44 76, 50 86 L52 100 L10 100 Z" fill="#10B981"/>
+              <circle cx="31" cy="54" r="15" fill="#FDE2C8"/>
+              <path d="M16 47 C16 30, 46 30, 46 47 Z" fill="#059669"/>
+              <rect x="16" y="42" width="30" height="6" rx="3" fill="#F59E0B"/>
+              <circle cx="26" cy="54" r="2.2" fill="#1E293B"/>
+              <circle cx="36" cy="54" r="2.2" fill="#1E293B"/>
+              <path d="M26 60 Q31 65 36 60" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <!-- Anak Perempuan (Kanan) -->
+              <path d="M50 56 C50 32, 88 32, 88 56 L90 86 C78 92, 58 92, 48 86 Z" fill="#EC4899"/>
+              <path d="M52 86 C58 77, 82 77, 88 86 L90 100 L50 100 Z" fill="#34D399"/>
+              <circle cx="69" cy="55" r="14" fill="#FDE2C8"/>
+              <circle cx="64" cy="54" r="2.2" fill="#1E293B"/>
+              <circle cx="74" cy="54" r="2.2" fill="#1E293B"/>
+              <path d="M64 60 Q69 65 74 60" stroke="#9F1239" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>`;
+        case 'family_muslim':
+        default:
+          return `
+            <svg viewBox="0 0 100 100" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bgFam" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ECFDF5"/><stop offset="100%" stop-color="#FEF3C7"/>
+                </linearGradient>
+              </defs>
+              <rect width="100" height="100" rx="24" fill="url(#bgFam)"/>
+              <!-- Kubah / Arch Latar -->
+              <path d="M22 92 L22 46 Q22 24 50 14 Q78 24 78 46 L78 92 Z" fill="#065F46" stroke="#F59E0B" stroke-width="3"/>
+              <!-- Ayah (Kiri Belakang) -->
+              <circle cx="38" cy="40" r="10.5" fill="#FDE2C8"/>
+              <path d="M28 36 C28 27, 48 27, 48 36 Z" fill="#FEF3C7"/>
+              <rect x="28" y="34" width="20" height="3" rx="1.5" fill="#10B981"/>
+              <path d="M25 54 C28 49, 48 49, 51 54 L52 84 L24 84 Z" fill="#059669"/>
+              <!-- Bunda (Kanan Belakang) -->
+              <path d="M49 46 C49 28, 75 28, 75 46 L77 84 L48 84 Z" fill="#047857"/>
+              <circle cx="62" cy="43" r="9.5" fill="#FDE2C8"/>
+              <path d="M53 38 Q62 32 71 38" stroke="#F59E0B" stroke-width="2" fill="none"/>
+              <!-- Anak Laki-laki (Depan Kiri) -->
+              <circle cx="42" cy="61" r="8.5" fill="#FDE2C8"/>
+              <path d="M34 58 C34 51, 50 51, 50 58 Z" fill="#FEF3C7"/>
+              <path d="M31 72 C34 68, 50 68, 53 72 L54 92 L30 92 Z" fill="#10B981"/>
+              <!-- Anak Perempuan (Depan Kanan) -->
+              <path d="M51 64 C51 51, 71 51, 71 64 L72 92 L50 92 Z" fill="#059669"/>
+              <circle cx="61" cy="63" r="8" fill="#FDE2C8"/>
+              <path d="M54 58 Q61 53 68 58" stroke="#FBBF24" stroke-width="1.8" fill="none"/>
+              <!-- Senyum Ceria -->
+              <path d="M35 42 Q38 45 41 42" stroke="#78350F" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+              <path d="M59 45 Q62 48 65 45" stroke="#78350F" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+              <path d="M39 63 Q42 66 45 63" stroke="#78350F" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+              <path d="M58 65 Q61 68 64 65" stroke="#78350F" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            </svg>`;
+      }
+    }
+
+    // =========================================================================
+    // DATA DUMMY AWAL (MODE PREVIEW)
+    // =========================================================================
+    function getDefaultPreviewDB() {
+      const today = new Date();
+      const fmtDate = (daysAgo) => {
+        const d = new Date(today);
+        d.setDate(d.getDate() - daysAgo);
+        return d.toISOString();
+      };
+
+      return {
+        familyProfile: {
+          nama_keluarga: 'Keluarga Harmoni',
+          motto: 'Menabung Ceria, Impian Jadi Nyata!',
+          foto_keluarga: ''
+        },
+        users: [
+          {
+            id_user: 'USR-ADMIN',
+            username: 'admin',
+            password: 'edudigital',
+            role: 'ORANG_TUA',
+            nama_lengkap: 'Ayah & Bunda',
+            nama_panggilan: 'Ayah/Bunda',
+            foto_profil: '',
+            avatar_preset: 'family_muslim',
+            target_tabungan: 0,
+            created_at: fmtDate(30)
+          },
+          {
+            id_user: 'USR-ANAK-1',
+            username: 'peserta',
+            password: 'edudigital',
+            role: 'ANAK',
+            nama_lengkap: 'Aisyah Putri',
+            nama_panggilan: 'Aisyah',
+            foto_profil: '',
+            avatar_preset: 'girl_hijab',
+            target_tabungan: 1500000,
+            created_at: fmtDate(25)
+          },
+          {
+            id_user: 'USR-ANAK-2',
+            username: 'rafi',
+            password: 'edudigital',
+            role: 'ANAK',
+            nama_lengkap: 'Rafi Pratama',
+            nama_panggilan: 'Rafi',
+            foto_profil: '',
+            avatar_preset: 'boy_peci',
+            target_tabungan: 500000,
+            created_at: fmtDate(20)
+          }
+        ],
+        transactions: [
+          {
+            id_transaksi: 'TRX-1001',
+            id_anak: 'USR-ANAK-1',
+            nama_anak: 'Aisyah Putri',
+            jenis: 'SETORAN',
+            nominal: 500000,
+            keterangan: 'Tabungan awal sepeda baru',
+            status: 'DISETUJUI',
+            diajukan_oleh: 'ORANG_TUA',
+            catatan_ortu: 'Semangat menabung ya nak!',
+            tanggal: fmtDate(14)
+          },
+          {
+            id_transaksi: 'TRX-1002',
+            id_anak: 'USR-ANAK-1',
+            nama_anak: 'Aisyah Putri',
+            jenis: 'SETORAN',
+            nominal: 300000,
+            keterangan: 'Sisa uang jajan & hadiah juara kelas',
+            status: 'DISETUJUI',
+            diajukan_oleh: 'ANAK',
+            catatan_ortu: 'Hebat, sudah disetujui Bunda.',
+            tanggal: fmtDate(6)
+          },
+          {
+            id_transaksi: 'TRX-1003',
+            id_anak: 'USR-ANAK-1',
+            nama_anak: 'Aisyah Putri',
+            jenis: 'PENARIKAN',
+            nominal: 50000,
+            keterangan: 'Beli buku cerita bergambar',
+            status: 'DISETUJUI',
+            diajukan_oleh: 'ORANG_TUA',
+            catatan_ortu: 'Digunakan untuk hal bermanfaat.',
+            tanggal: fmtDate(3)
+          },
+          {
+            id_transaksi: 'TRX-1004',
+            id_anak: 'USR-ANAK-1',
+            nama_anak: 'Aisyah Putri',
+            jenis: 'SETORAN',
+            nominal: 50000,
+            keterangan: 'Hasil menabung dari uang saku',
+            status: 'MENUNGGU',
+            diajukan_oleh: 'ANAK',
+            catatan_ortu: '',
+            tanggal: fmtDate(0)
+          },
+          {
+            id_transaksi: 'TRX-1005',
+            id_anak: 'USR-ANAK-2',
+            nama_anak: 'Rafi Pratama',
+            jenis: 'SETORAN',
+            nominal: 300000,
+            keterangan: 'Tabungan tas sekolah baru',
+            status: 'DISETUJUI',
+            diajukan_oleh: 'ORANG_TUA',
+            catatan_ortu: 'Mantap Rafi!',
+            tanggal: fmtDate(10)
+          },
+          {
+            id_transaksi: 'TRX-1006',
+            id_anak: 'USR-ANAK-2',
+            nama_anak: 'Rafi Pratama',
+            jenis: 'SETORAN',
+            nominal: 25000,
+            keterangan: 'Sisa uang jajan sekolah',
+            status: 'MENUNGGU',
+            diajukan_oleh: 'ANAK',
+            catatan_ortu: '',
+            tanggal: fmtDate(0)
+          }
+        ],
+        badges: [
+          {
+            id_lencana: 'BDG-101',
+            id_anak: 'USR-ANAK-1',
+            nama_lencana: 'Bintang Rajin',
+            ikon: 'star',
+            deskripsi: 'Rajin menyisihkan uang saku setiap minggu',
+            tanggal_diberikan: fmtDate(5)
+          },
+          {
+            id_lencana: 'BDG-102',
+            id_anak: 'USR-ANAK-1',
+            nama_lencana: 'Juara Menabung',
+            ikon: 'trophy',
+            deskripsi: 'Berhasil mencapai 50% target Sepeda Baru!',
+            tanggal_diberikan: fmtDate(2)
+          },
+          {
+            id_lencana: 'BDG-103',
+            id_anak: 'USR-ANAK-2',
+            nama_lencana: 'Anak Hebat',
+            ikon: 'heart',
+            deskripsi: 'Memulai tabungan tas sekolah dengan penuh semangat',
+            tanggal_diberikan: fmtDate(8)
+          }
+        ]
+      };
+    }
+
+    function loadPreviewDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_DB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.users)) return parsed;
+        }
+      } catch (e) {
+        console.warn('Resetting corrupted preview DB:', e);
+      }
+      const def = getDefaultPreviewDB();
+      localStorage.setItem(STORAGE_DB_KEY, JSON.stringify(def));
+      return def;
+    }
+
+    function savePreviewDB(db) {
+      try {
+        localStorage.setItem(STORAGE_DB_KEY, JSON.stringify(db));
+      } catch (e) {
+        showToast('Penyimpanan lokal penuh, gunakan foto berukuran lebih kecil.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // INTEGRASI API GOOGLE APPS SCRIPT (GAS) & SIMULASI PREVIEW
+    // =========================================================================
+    async function callGAS(action, payload = {}) {
+      if (IS_PREVIEW) return handlePreviewAPI(action, payload);
+      try {
+        const res = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, payload })
+        });
+        if (!res.ok) throw new Error('Gagal terhubung ke server GAS');
+        return await res.json();
+      } catch (err) {
+        console.error('GAS Error:', err);
+        return { success: false, message: 'Koneksi gagal: ' + err.message };
+      }
+    }
+
+    async function handlePreviewAPI(action, payload) {
+      const db = loadPreviewDB();
+      const now = new Date().toISOString();
+
+      switch (action) {
+        case 'login': {
+          const u = db.users.find(
+            x => x.username.toLowerCase() === (payload.username || '').trim().toLowerCase() &&
+                 x.password === payload.password
+          );
+          if (!u) return { success: false, message: 'Username atau Password salah!' };
+          const { password, ...safeUser } = u;
+          return { success: true, user: safeUser, data: db };
+        }
+        case 'getInitialData': {
+          const u = db.users.find(x => x.id_user === payload.id_user);
+          const safeUser = u ? (({ password, ...rest }) => rest)(u) : null;
+          return { success: true, user: safeUser, data: db };
+        }
+        case 'saveChild': {
+          if (payload.id_user) {
+            const idx = db.users.findIndex(x => x.id_user === payload.id_user);
+            if (idx === -1) return { success: false, message: 'Data anak tidak ditemukan.' };
+            const dup = db.users.find(x => x.username.toLowerCase() === payload.username.toLowerCase() && x.id_user !== payload.id_user);
+            if (dup) return { success: false, message: 'Username sudah digunakan.' };
+            db.users[idx] = {
+              ...db.users[idx],
+              username: payload.username.trim(),
+              nama_lengkap: payload.nama_lengkap.trim(),
+              nama_panggilan: payload.nama_panggilan.trim(),
+              target_tabungan: Number(payload.target_tabungan) || 0,
+              avatar_preset: payload.avatar_preset || db.users[idx].avatar_preset || 'kids_duo',
+              foto_profil: payload.foto_profil !== undefined ? payload.foto_profil : db.users[idx].foto_profil
+            };
+          } else {
+            const dup = db.users.find(x => x.username.toLowerCase() === payload.username.toLowerCase());
+            if (dup) return { success: false, message: 'Username sudah digunakan.' };
+            db.users.push({
+              id_user: 'USR-ANAK-' + Date.now(),
+              username: payload.username.trim(),
+              password: payload.password || 'edudigital',
+              role: 'ANAK',
+              nama_lengkap: payload.nama_lengkap.trim(),
+              nama_panggilan: payload.nama_panggilan.trim(),
+              foto_profil: payload.foto_profil || '',
+              avatar_preset: payload.avatar_preset || 'kids_duo',
+              target_tabungan: Number(payload.target_tabungan) || 500000,
+              created_at: now
+            });
+          }
+          savePreviewDB(db);
+          return { success: true, data: db, message: 'Data anak berhasil disimpan!' };
+        }
+        case 'resetChildPassword': {
+          const idx = db.users.findIndex(x => x.id_user === payload.id_user);
+          if (idx === -1) return { success: false, message: 'Anak tidak ditemukan.' };
+          db.users[idx].password = payload.new_password;
+          savePreviewDB(db);
+          return { success: true, data: db, message: 'Password anak berhasil direset!' };
+        }
+        case 'deleteChild': {
+          db.users = db.users.filter(x => x.id_user !== payload.id_user);
+          db.transactions = db.transactions.filter(t => t.id_anak !== payload.id_user);
+          db.badges = db.badges.filter(b => b.id_anak !== payload.id_user);
+          savePreviewDB(db);
+          return { success: true, data: db, message: 'Akun anak berhasil dihapus.' };
+        }
+        case 'addTransaction': {
+          const child = db.users.find(x => x.id_user === payload.id_anak);
+          if (!child) return { success: false, message: 'Akun anak tidak ditemukan.' };
+          const nominal = Number(payload.nominal) || 0;
+          if (nominal <= 0) return { success: false, message: 'Nominal harus lebih dari 0.' };
+
+          if (payload.jenis === 'PENARIKAN') {
+            const bal = calcChildBalance(db.transactions, payload.id_anak);
+            if (nominal > bal) {
+              return { success: false, message: `Saldo tidak cukup! Saldo saat ini ${formatRupiah(bal)}.` };
+            }
+          }
+
+          const trx = {
+            id_transaksi: 'TRX-' + Date.now(),
+            id_anak: payload.id_anak,
+            nama_anak: child.nama_lengkap,
+            jenis: payload.jenis,
+            nominal: nominal,
+            keterangan: (payload.keterangan || '').trim() || (payload.jenis === 'SETORAN' ? 'Setoran Tabungan' : 'Penarikan Tabungan'),
+            status: payload.diajukan_oleh === 'ORANG_TUA' ? 'DISETUJUI' : 'MENUNGGU',
+            diajukan_oleh: payload.diajukan_oleh,
+            catatan_ortu: payload.catatan_ortu || '',
+            tanggal: now
+          };
+          db.transactions.unshift(trx);
+          savePreviewDB(db);
+          return {
+            success: true,
+            data: db,
+            message: payload.diajukan_oleh === 'ORANG_TUA' ? 'Transaksi berhasil dicatat!' : 'Pengajuan setoran dikirim ke Orang Tua!'
+          };
+        }
+        case 'validateTransaction': {
+          const idx = db.transactions.findIndex(t => t.id_transaksi === payload.id_transaksi);
+          if (idx === -1) return { success: false, message: 'Transaksi tidak ditemukan.' };
+          db.transactions[idx].status = payload.status;
+          db.transactions[idx].catatan_ortu = payload.catatan_ortu || '';
+          savePreviewDB(db);
+          return { success: true, data: db, message: payload.status === 'DISETUJUI' ? 'Setoran berhasil disetujui!' : 'Setoran ditolak.' };
+        }
+        case 'giveBadge': {
+          db.badges.unshift({
+            id_lencana: 'BDG-' + Date.now(),
+            id_anak: payload.id_anak,
+            nama_lencana: payload.nama_lencana,
+            ikon: payload.ikon || 'star',
+            deskripsi: payload.deskripsi || 'Penghargaan atas semangat menabung!',
+            tanggal_diberikan: now
+          });
+          savePreviewDB(db);
+          return { success: true, data: db, message: 'Lencana berhasil diberikan!' };
+        }
+        case 'updateProfile': {
+          const idx = db.users.findIndex(x => x.id_user === payload.id_user);
+          if (idx === -1) return { success: false, message: 'Pengguna tidak ditemukan.' };
+          if (payload.nama_panggilan !== undefined) db.users[idx].nama_panggilan = payload.nama_panggilan.trim();
+          if (payload.nama_lengkap !== undefined) db.users[idx].nama_lengkap = payload.nama_lengkap.trim();
+          if (payload.target_tabungan !== undefined) db.users[idx].target_tabungan = Number(payload.target_tabungan) || 0;
+          if (payload.foto_profil !== undefined) db.users[idx].foto_profil = payload.foto_profil;
+          if (payload.avatar_preset !== undefined) db.users[idx].avatar_preset = payload.avatar_preset;
+          if (payload.new_password) db.users[idx].password = payload.new_password;
+          savePreviewDB(db);
+          const { password, ...safeUser } = db.users[idx];
+          return { success: true, user: safeUser, data: db, message: 'Profil berhasil diperbarui!' };
+        }
+        case 'updateFamilyProfile': {
+          db.familyProfile = {
+            ...db.familyProfile,
+            nama_keluarga: payload.nama_keluarga !== undefined ? (payload.nama_keluarga.trim() || 'Keluarga Ceria') : db.familyProfile.nama_keluarga,
+            motto: payload.motto !== undefined ? (payload.motto.trim() || 'Menabung Ceria, Impian Jadi Nyata!') : db.familyProfile.motto,
+            foto_keluarga: payload.foto_keluarga !== undefined ? payload.foto_keluarga : (db.familyProfile.foto_keluarga || '')
+          };
+          savePreviewDB(db);
+          return { success: true, data: db, message: 'Profil keluarga berhasil diperbarui!' };
+        }
+        default:
+          return { success: false, message: 'Aksi tidak dikenali.' };
+      }
+    }
+
+    // =========================================================================
+    // UTILITAS HELPER
+    // =========================================================================
+    function formatRupiah(num) {
+      return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+    }
+
+    function formatDateShort(isoStr) {
+      if (!isoStr) return '-';
+      const d = new Date(isoStr);
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function calcChildBalance(transactions, id_anak) {
+      return (transactions || []).reduce((acc, t) => {
+        if (t.id_anak !== id_anak || t.status !== 'DISETUJUI') return acc;
+        return t.jenis === 'SETORAN' ? acc + Number(t.nominal) : acc - Number(t.nominal);
+      }, 0);
+    }
+
+    function getBrandIconHTML(sizeClass = 'w-11 h-11') {
+      const famPhoto = state.db.familyProfile && state.db.familyProfile.foto_keluarga;
+      if (famPhoto) {
+        return `<img src="${famPhoto}" alt="Logo Keluarga" class="${sizeClass} rounded-2xl object-cover border-2 border-white shadow-md shrink-0 bg-white" />`;
+      }
+      return `<div class="${sizeClass} rounded-2xl overflow-hidden border-2 border-white shadow-md shrink-0 bg-white">${getIllustrationSVG('family_muslim')}</div>`;
+    }
+
+    function getAvatarHTML(user, sizeClass = 'w-11 h-11', textClass = 'text-sm') {
+      if (user && user.foto_profil) {
+        return `<img src="${user.foto_profil}" alt="${escapeHTML(user.nama_panggilan || 'Avatar')}" class="${sizeClass} rounded-full object-cover border-[3px] border-white shadow-md shrink-0 bg-white" />`;
+      }
+      const defaultPreset = user && user.role === 'ORANG_TUA' ? 'family_muslim' : 'kids_duo';
+      const preset = (user && user.avatar_preset) || defaultPreset;
+      return `<div class="${sizeClass} rounded-full overflow-hidden border-[3px] border-white shadow-md shrink-0 bg-white">${getIllustrationSVG(preset)}</div>`;
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'DISETUJUI') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700"><i data-lucide="check-circle-2" class="w-3 h-3"></i>Disetujui</span>`;
+      }
+      if (status === 'DITOLAK') {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700"><i data-lucide="x-circle" class="w-3 h-3"></i>Ditolak</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-700"><i data-lucide="clock" class="w-3 h-3"></i>Menunggu</span>`;
+    }
+
+    function setLoading(show, text = 'Memproses...') {
+      const el = document.getElementById('loading-overlay');
+      const txt = document.getElementById('loading-text');
+      if (txt) txt.textContent = text;
+      if (el) el.classList.toggle('hidden', !show);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const div = document.createElement('div');
+      const styles = {
+        success: 'clay-btn-emerald text-white',
+        error: 'clay-btn-coral text-white',
+        info: 'clay-btn-blue text-white'
+      };
+      div.className = `${styles[type] || styles.success} px-4 py-3 rounded-2xl text-xs font-bold flex items-center gap-2.5 pointer-events-auto fade-in`;
+      div.innerHTML = `<i data-lucide="${type === 'error' ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0"></i><span>${escapeHTML(message)}</span>`;
+      container.appendChild(div);
+      lucide.createIcons({ nodes: [div] });
+      setTimeout(() => {
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => div.remove(), 300);
+      }, 3000);
+    }
+
+    function openModal(html) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = html;
+      backdrop.classList.remove('hidden');
+      lucide.createIcons({ nodes: [content] });
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+      document.getElementById('modal-content').innerHTML = '';
+    }
+
+    // Kompresi Foto Profil via HTML5 Canvas (Maks 256x256px, JPEG 0.8)
+    function compressImageToBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('File harus berupa gambar (JPG/PNG/WebP).'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Gambar tidak valid.'));
+          img.onload = () => {
+            const MAX_SIZE = 256;
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            const canvas = document.createElement('canvas');
+            canvas.width = MAX_SIZE;
+            canvas.height = MAX_SIZE;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, MAX_SIZE, MAX_SIZE);
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, MAX_SIZE, MAX_SIZE);
+            resolve(canvas.toDataURL('image/jpeg', 0.8));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // MANAJEMEN SESI & INISIALISASI
+    // =========================================================================
+    function saveSession(user) {
+      state.session = user;
+      try {
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(user));
+      } catch (e) {
+        console.warn('Gagal simpan sesi:', e);
+      }
+    }
+
+    function clearSession() {
+      state.session = null;
+      localStorage.removeItem(STORAGE_SESSION_KEY);
+    }
+
+    async function initApp() {
+      try {
+        const saved = localStorage.getItem(STORAGE_SESSION_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.id_user) {
+            state.session = parsed;
+            await refreshData(false);
+            renderApp();
+            return;
+          }
+        }
+      } catch (e) {
+        clearSession();
+      }
+      renderLogin();
+    }
+
+    async function refreshData(showLoader = true) {
+      if (!state.session) return;
+      if (showLoader) setLoading(true, 'Menyinkronkan data...');
+      const res = await callGAS('getInitialData', { id_user: state.session.id_user });
+      if (showLoader) setLoading(false);
+      if (res.success && res.data) {
+        state.db = res.data;
+        if (res.user) saveSession(res.user);
+      } else if (!IS_PREVIEW) {
+        showToast(res.message || 'Gagal memuat data', 'error');
+      }
+    }
+
+    // =========================================================================
+    // HALAMAN LOGIN (PLAYFUL SOFT-3D)
+    // =========================================================================
+    function renderLogin() {
+      const mount = document.getElementById('app-mount');
+      mount.innerHTML = `
+        <div class="min-h-screen flex items-center justify-center p-4 sm:p-6">
+          <div class="w-full max-w-md clay-card overflow-hidden fade-in">
+            <!-- Header Brand 3D -->
+            <div class="clay-hero-emerald rounded-none p-7 text-center text-white relative overflow-hidden">
+              <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-white/15"></div>
+              <div class="absolute -bottom-10 -left-8 w-32 h-32 rounded-full bg-white/10"></div>
+              <div class="relative z-10">
+                <div class="w-20 h-20 rounded-3xl mx-auto overflow-hidden mb-3 shadow-lg border-[3px] border-white/80 bg-white">
+                  ${getIllustrationSVG('family_muslim')}
+                </div>
+                <h1 class="font-display text-3xl font-black tracking-tight drop-shadow-xs">TABUNGANKU</h1>
+                <p class="text-emerald-50 text-[11px] font-bold tracking-wider uppercase mt-1">Smart Family Savings • Belajar Menabung Sejak Dini</p>
+              </div>
+            </div>
+
+            <!-- Form Login -->
+            <div class="p-6 sm:p-8">
+              <div class="mb-6 text-center">
+                <h2 class="font-display text-xl font-extrabold text-slateDeep">Masuk ke Akun</h2>
+                <p class="text-xs text-slate-500 mt-1">Gunakan Username & Password Orang Tua atau Anak</p>
+              </div>
+
+              <form id="login-form" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Username</label>
+                  <div class="relative">
+                    <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="login-username" required autocomplete="username" placeholder="Masukkan username..."
+                      class="clay-input w-full pl-10 pr-4 py-3 text-sm font-medium" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+                  <div class="relative">
+                    <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="Masukkan password..."
+                      class="clay-input w-full pl-10 pr-4 py-3 text-sm font-medium" />
+                  </div>
+                </div>
+                <button type="submit"
+                  class="clay-btn-emerald w-full py-3.5 rounded-2xl text-white font-display font-extrabold text-sm active:scale-95 transition flex items-center justify-center gap-2">
+                  <i data-lucide="log-in" class="w-4 h-4"></i>
+                  Masuk Sekarang
+                </button>
+              </form>
+
+              ${IS_PREVIEW ? `
+                <div class="mt-6 pt-5 border-t border-slate-100">
+                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 text-center mb-3">Mode Preview • Isi Cepat Akun Demo</p>
+                  <div class="grid grid-cols-2 gap-3">
+                    <button type="button" onclick="quickFillLogin('admin', 'edudigital')"
+                      class="clay-card-soft p-3 hover:border-blue-300 text-left transition active:scale-95 flex items-center gap-2.5">
+                      <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-xs shrink-0">${getIllustrationSVG('family_muslim')}</div>
+                      <div class="min-w-0">
+                        <div class="text-royal font-extrabold text-xs truncate">Orang Tua</div>
+                        <p class="text-[10px] text-slate-500 font-semibold truncate">admin / edudigital</p>
+                      </div>
+                    </button>
+                    <button type="button" onclick="quickFillLogin('peserta', 'edudigital')"
+                      class="clay-card-soft p-3 hover:border-emerald-300 text-left transition active:scale-95 flex items-center gap-2.5">
+                      <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-xs shrink-0">${getIllustrationSVG('kids_duo')}</div>
+                      <div class="min-w-0">
+                        <div class="text-emeraldBrand font-extrabold text-xs truncate">Anak (Aisyah)</div>
+                        <p class="text-[10px] text-slate-500 font-semibold truncate">peserta / edudigital</p>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('login-username').value.trim();
+        const password = document.getElementById('login-password').value;
+        setLoading(true, 'Memverifikasi akun...');
+        const res = await callGAS('login', { username, password });
+        setLoading(false);
+        if (res.success && res.user) {
+          saveSession(res.user);
+          if (res.data) state.db = res.data;
+          state.activeTab = 'dashboard';
+          showToast(`Assalamu'alaikum, ${res.user.nama_panggilan || res.user.nama_lengkap}!`);
+          renderApp();
+        } else {
+          showToast(res.message || 'Login gagal!', 'error');
+        }
+      });
+    }
+
+    window.quickFillLogin = function(u, p) {
+      document.getElementById('login-username').value = u;
+      document.getElementById('login-password').value = p;
+    };
+
+    // =========================================================================
+    // LAYOUT UTAMA (SIDEBAR DESKTOP + BOTTOM NAV MOBILE)
+    // =========================================================================
+    function getNavItems() {
+      if (state.session.role === 'ORANG_TUA') {
+        const pendingCount = state.db.transactions.filter(t => t.status === 'MENUNGGU').length;
+        return [
+          { id: 'dashboard', label: 'Beranda', icon: 'layout-dashboard' },
+          { id: 'validasi', label: 'Validasi', icon: 'check-square', badge: pendingCount },
+          { id: 'transaksi', label: 'Catat', icon: 'plus-circle' },
+          { id: 'laporan', label: 'Laporan', icon: 'bar-chart-3' },
+          { id: 'lencana', label: 'Lencana', icon: 'award' },
+          { id: 'kelola', label: 'Keluarga', icon: 'users' }
+        ];
+      }
+      return [
+        { id: 'dashboard', label: 'Dompetku', icon: 'wallet' },
+        { id: 'setor', label: 'Setor', icon: 'plus-circle' },
+        { id: 'riwayat', label: 'Riwayat', icon: 'trending-up' },
+        { id: 'lencana', label: 'Lencana', icon: 'award' },
+        { id: 'profil', label: 'Profilku', icon: 'user-circle' }
+      ];
+    }
+
+    function destroyCharts() {
+      Object.values(state.chartInstances).forEach(ch => {
+        if (ch && typeof ch.destroy === 'function') ch.destroy();
+      });
+      state.chartInstances = {};
+    }
+
+    function renderApp() {
+      if (!state.session) {
+        renderLogin();
+        return;
+      }
+      destroyCharts();
+
+      const navItems = getNavItems();
+      const isParent = state.session.role === 'ORANG_TUA';
+      const activeSidebarClass = isParent
+        ? 'clay-btn-blue text-white font-bold'
+        : 'clay-btn-emerald text-white font-bold';
+      const activeMobileColor = isParent ? 'text-royal' : 'text-emeraldBrand';
+
+      const mount = document.getElementById('app-mount');
+      mount.innerHTML = `
+        <div class="min-h-screen flex flex-col md:flex-row">
+          <!-- SIDEBAR DESKTOP -->
+          <aside class="hidden md:flex md:flex-col w-64 bg-white/85 backdrop-blur-md border-r border-slate-200/70 shrink-0 sticky top-0 h-screen p-4">
+            <div class="flex items-center gap-3 px-2 pb-5 border-b border-slate-100">
+              ${getBrandIconHTML('w-12 h-12')}
+              <div class="min-w-0">
+                <h1 class="font-display font-black text-lg tracking-tight text-slateDeep truncate leading-tight">TABUNGANKU</h1>
+                <p class="text-[11px] font-bold text-slate-500 truncate">${escapeHTML(state.db.familyProfile.nama_keluarga)}</p>
+              </div>
+            </div>
+
+            <nav class="flex-1 py-4 space-y-1.5 overflow-y-auto">
+              ${navItems.map(item => `
+                <button onclick="switchTab('${item.id}')"
+                  class="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm transition active:scale-95 ${state.activeTab === item.id ? activeSidebarClass : 'text-slate-600 hover:bg-slate-100/80 font-semibold'}">
+                  <span class="flex items-center gap-3">
+                    <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                    ${item.label}
+                  </span>
+                  ${item.badge > 0 ? `<span class="px-2 py-0.5 text-[11px] font-extrabold rounded-full ${state.activeTab === item.id ? 'bg-white text-royal' : 'bg-amber-500 text-white'}">${item.badge}</span>` : ''}
+                </button>
+              `).join('')}
+            </nav>
+
+            <div class="pt-4 border-t border-slate-100">
+              <div class="clay-card-soft p-3 flex items-center gap-3 mb-3">
+                ${getAvatarHTML(state.session, 'w-10 h-10', 'text-sm')}
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-extrabold text-slateDeep truncate">${escapeHTML(state.session.nama_panggilan || state.session.nama_lengkap)}</p>
+                  <p class="text-[11px] font-bold ${isParent ? 'text-royal' : 'text-emeraldBrand'}">${isParent ? 'Orang Tua' : 'Akun Anak'}</p>
+                </div>
+              </div>
+              <button onclick="handleLogout()"
+                class="w-full py-2.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-coral text-xs font-bold flex items-center justify-center gap-2 transition active:scale-95">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar Akun
+              </button>
+            </div>
+          </aside>
+
+          <!-- MAIN CONTENT AREA -->
+          <div class="flex-1 flex flex-col min-w-0 pb-24 md:pb-8">
+            <!-- TOP HEADER MOBILE -->
+            <header class="md:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/70 px-4 py-3 flex items-center justify-between shadow-xs">
+              <div class="flex items-center gap-2.5">
+                ${getBrandIconHTML('w-10 h-10')}
+                <div>
+                  <h1 class="font-display font-black text-base text-slateDeep leading-tight">TABUNGANKU</h1>
+                  <p class="text-[10px] text-slate-500 font-bold">${escapeHTML(state.db.familyProfile.nama_keluarga)}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="switchTab('${isParent ? 'kelola' : 'profil'}')" class="rounded-full active:scale-95 transition">
+                  ${getAvatarHTML(state.session, 'w-9 h-9', 'text-xs')}
+                </button>
+                <button onclick="handleLogout()" title="Keluar" class="p-2 rounded-xl bg-rose-50 text-coral active:scale-95 transition">
+                  <i data-lucide="log-out" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </header>
+
+            <!-- PAGE VIEW -->
+            <main id="page-content" class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto fade-in"></main>
+          </div>
+
+          <!-- BOTTOM NAV MOBILE -->
+          <nav class="md:hidden fixed bottom-3 left-3 right-3 z-40 clay-card px-2 py-2 flex items-center justify-around">
+            ${navItems.slice(0, 5).map(item => `
+              <button onclick="switchTab('${item.id}')"
+                class="relative flex flex-col items-center justify-center py-1 px-2 rounded-2xl min-w-[54px] transition active:scale-90 ${state.activeTab === item.id ? activeMobileColor + ' font-extrabold' : 'text-slate-400 font-semibold'}">
+                <i data-lucide="${item.icon}" class="w-5 h-5 mb-0.5"></i>
+                <span class="text-[10px] leading-tight">${item.label}</span>
+                ${item.badge > 0 ? `<span class="absolute top-0 right-1.5 w-4 h-4 text-[9px] font-extrabold rounded-full bg-ochre text-white flex items-center justify-center shadow-xs">${item.badge}</span>` : ''}
+              </button>
+            `).join('')}
+          </nav>
+        </div>
+      `;
+
+      renderActivePage();
+      lucide.createIcons();
+    }
+
+    window.switchTab = function(tabId) {
+      state.activeTab = tabId;
+      renderApp();
+      const root = document.getElementById('tabunganku-root');
+      if (root) root.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.handleLogout = function() {
+      openModal(`
+        <div class="p-6 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-rose-50 text-coral mx-auto flex items-center justify-center mb-3">
+            <i data-lucide="log-out" class="w-7 h-7"></i>
+          </div>
+          <h3 class="font-display text-xl font-extrabold text-slateDeep">Keluar dari TABUNGANKU?</h3>
+          <p class="text-xs text-slate-500 mt-1">Kamu perlu memasukkan username & password kembali untuk masuk.</p>
+          <div class="flex gap-3 mt-6">
+            <button onclick="closeModal()" class="flex-1 py-3 rounded-2xl bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 transition">Batal</button>
+            <button onclick="confirmLogout()" class="clay-btn-coral flex-1 py-3 rounded-2xl text-white font-bold text-xs active:scale-95 transition">Ya, Keluar</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.confirmLogout = function() {
+      closeModal();
+      clearSession();
+      showToast('Berhasil keluar dari akun.', 'info');
+      renderLogin();
+    };
+
+    function renderActivePage() {
+      const container = document.getElementById('page-content');
+      if (!container) return;
+
+      if (state.session.role === 'ORANG_TUA') {
+        switch (state.activeTab) {
+          case 'dashboard': renderParentDashboard(container); break;
+          case 'validasi': renderParentValidasi(container); break;
+          case 'transaksi': renderParentTransaksi(container); break;
+          case 'laporan': renderParentLaporan(container); break;
+          case 'lencana': renderParentLencana(container); break;
+          case 'kelola': renderParentKelola(container); break;
+          default: renderParentDashboard(container);
+        }
+      } else {
+        switch (state.activeTab) {
+          case 'dashboard': renderChildDashboard(container); break;
+          case 'setor': renderChildSetor(container); break;
+          case 'riwayat': renderChildRiwayat(container); break;
+          case 'lencana': renderChildLencana(container); break;
+          case 'profil': renderChildProfil(container); break;
+          default: renderChildDashboard(container);
+        }
+      }
+    }
+
+    // =========================================================================
+    // FITUR ROLE ORANG TUA (ADMIN)
+    // =========================================================================
+    function renderParentDashboard(container) {
+      const children = state.db.users.filter(u => u.role === 'ANAK');
+      const totalFamilySavings = children.reduce((sum, c) => sum + calcChildBalance(state.db.transactions, c.id_user), 0);
+      const pendingCount = state.db.transactions.filter(t => t.status === 'MENUNGGU').length;
+      const totalBadges = state.db.badges.length;
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- Hero Card Keluarga -->
+          <div class="clay-hero-blue p-6 sm:p-7 text-white relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-white/10"></div>
+            <div class="absolute -bottom-12 left-1/3 w-32 h-32 rounded-full bg-white/10"></div>
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div>
+                <p class="text-blue-100 text-xs font-bold uppercase tracking-wider">Total Tabungan Keluarga</p>
+                <h2 class="font-display text-3xl sm:text-4xl font-black tracking-tight mt-1">${formatRupiah(totalFamilySavings)}</h2>
+                <p class="text-blue-100 text-xs font-medium mt-1.5">${escapeHTML(state.db.familyProfile.motto)}</p>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="switchTab('transaksi')" class="px-4 py-3 rounded-2xl bg-white text-royal font-extrabold text-xs shadow-md active:scale-95 transition flex items-center gap-1.5">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i> Catat Transaksi
+                </button>
+                <button onclick="switchTab('validasi')" class="px-4 py-3 rounded-2xl bg-white/20 hover:bg-white/30 border border-white/30 text-white font-extrabold text-xs active:scale-95 transition flex items-center gap-1.5">
+                  <i data-lucide="check-square" class="w-4 h-4"></i> Validasi (${pendingCount})
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ringkasan Bento Grid -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5">
+            <div class="clay-card p-4 sm:p-5 text-center sm:text-left">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emeraldBrand flex items-center justify-center mb-2.5 mx-auto sm:mx-0">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <p class="text-xs text-slate-500 font-bold">Jumlah Anak</p>
+              <p class="font-display text-2xl font-black text-slateDeep">${children.length}</p>
+            </div>
+            <div onclick="switchTab('validasi')" class="clay-card p-4 sm:p-5 text-center sm:text-left cursor-pointer hover:scale-[1.01] transition">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 text-ochre flex items-center justify-center mb-2.5 mx-auto sm:mx-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <p class="text-xs text-slate-500 font-bold">Menunggu</p>
+              <p class="font-display text-2xl font-black text-slateDeep">${pendingCount}</p>
+            </div>
+            <div onclick="switchTab('lencana')" class="clay-card p-4 sm:p-5 text-center sm:text-left cursor-pointer hover:scale-[1.01] transition">
+              <div class="w-11 h-11 rounded-2xl bg-blue-100 text-royal flex items-center justify-center mb-2.5 mx-auto sm:mx-0">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <p class="text-xs text-slate-500 font-bold">Lencana</p>
+              <p class="font-display text-2xl font-black text-slateDeep">${totalBadges}</p>
+            </div>
+          </div>
+
+          <!-- Kartu Tabungan Per Anak -->
+          <div>
+            <div class="flex items-center justify-between mb-3.5">
+              <h3 class="font-display text-lg font-extrabold text-slateDeep">Dompet Tabungan Anak</h3>
+              <button onclick="switchTab('kelola')" class="text-xs font-extrabold text-royal hover:underline">Kelola Anak &rarr;</button>
+            </div>
+            ${children.length === 0 ? `
+              <div class="clay-card p-8 text-center">
+                <p class="text-sm text-slate-500 font-medium">Belum ada akun anak terdaftar.</p>
+                <button onclick="switchTab('kelola')" class="clay-btn-blue mt-3 px-5 py-2.5 rounded-2xl text-white text-xs font-bold">Tambah Akun Anak</button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${children.map(child => {
+                  const bal = calcChildBalance(state.db.transactions, child.id_user);
+                  const target = Number(child.target_tabungan) || 0;
+                  const pct = target > 0 ? Math.min(100, Math.round((bal / target) * 100)) : 0;
+                  const childBadges = state.db.badges.filter(b => b.id_anak === child.id_user).length;
+                  return `
+                    <div class="clay-card p-5">
+                      <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                          ${getAvatarHTML(child, 'w-13 h-13 w-12 h-12', 'text-base')}
+                          <div class="min-w-0">
+                            <h4 class="font-display font-extrabold text-base text-slateDeep truncate">${escapeHTML(child.nama_lengkap)}</h4>
+                            <p class="text-xs text-slate-500 font-semibold">@${escapeHTML(child.username)} • ${childBadges} Lencana</p>
+                          </div>
+                        </div>
+                        <div class="text-right shrink-0">
+                          <p class="text-[11px] text-slate-400 font-bold uppercase">Saldo</p>
+                          <p class="font-display text-lg font-black text-emeraldBrand">${formatRupiah(bal)}</p>
+                        </div>
+                      </div>
+                      ${target > 0 ? `
+                        <div class="mt-4 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                          <div class="flex justify-between text-xs mb-1.5">
+                            <span class="text-slate-500 font-bold">Target: ${formatRupiah(target)}</span>
+                            <span class="font-extrabold text-emeraldBrand">${pct}%</span>
+                          </div>
+                          <div class="w-full h-3 bg-slate-200/80 rounded-full overflow-hidden">
+                            <div class="h-full bg-gradient-to-r from-emerald-400 to-emerald-500 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                          </div>
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderParentValidasi(container) {
+      const pending = state.db.transactions.filter(t => t.status === 'MENUNGGU');
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-display text-2xl font-black text-slateDeep">Validasi Setoran Anak</h2>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">Setujui atau tolak catatan setoran yang diajukan anak.</p>
+          </div>
+
+          ${pending.length === 0 ? `
+            <div class="clay-card p-10 text-center">
+              <div class="w-16 h-16 rounded-3xl bg-emerald-100 text-emeraldBrand mx-auto flex items-center justify-center mb-3">
+                <i data-lucide="check-check" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-slateDeep">Semua Beres!</h3>
+              <p class="text-xs text-slate-500 mt-1">Tidak ada pengajuan setoran yang menunggu validasi saat ini.</p>
+            </div>
+          ` : `
+            <div class="space-y-4">
+              ${pending.map(trx => `
+                <div class="clay-card p-5">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <div class="flex items-center gap-2 mb-1">
+                        <span class="font-display font-extrabold text-base text-slateDeep">${escapeHTML(trx.nama_anak)}</span>
+                        ${getStatusBadge(trx.status)}
+                      </div>
+                      <p class="font-display text-2xl font-black text-emeraldBrand">${formatRupiah(trx.nominal)}</p>
+                      <p class="text-sm text-slate-600 font-medium mt-1">"${escapeHTML(trx.keterangan)}"</p>
+                      <p class="text-xs text-slate-400 font-semibold mt-1">${formatDateShort(trx.tanggal)}</p>
+                    </div>
+                    <div class="flex flex-col gap-2.5 sm:w-64">
+                      <input type="text" id="note-${trx.id_transaksi}" placeholder="Catatan orang tua (opsional)..."
+                        class="clay-input w-full px-3.5 py-2.5 text-xs font-medium" />
+                      <div class="flex gap-2.5">
+                        <button onclick="processValidation('${trx.id_transaksi}', 'DITOLAK')"
+                          class="clay-btn-coral flex-1 py-2.5 rounded-2xl text-white font-bold text-xs active:scale-95 transition">
+                          Tolak
+                        </button>
+                        <button onclick="processValidation('${trx.id_transaksi}', 'DISETUJUI')"
+                          class="clay-btn-emerald flex-1 py-2.5 rounded-2xl text-white font-bold text-xs active:scale-95 transition">
+                          Setujui
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    window.processValidation = async function(id_transaksi, status) {
+      const noteInput = document.getElementById('note-' + id_transaksi);
+      const catatan_ortu = noteInput ? noteInput.value.trim() : '';
+      setLoading(true, 'Menyimpan validasi...');
+      const res = await callGAS('validateTransaction', { id_transaksi, status, catatan_ortu });
+      setLoading(false);
+      if (res.success) {
+        if (res.data) state.db = res.data;
+        showToast(res.message);
+        renderApp();
+      } else {
+        showToast(res.message || 'Gagal memvalidasi', 'error');
+      }
+    };
+
+    function renderParentTransaksi(container) {
+      const children = state.db.users.filter(u => u.role === 'ANAK');
+      container.innerHTML = `
+        <div class="max-w-xl mx-auto space-y-5">
+          <div>
+            <h2 class="font-display text-2xl font-black text-slateDeep">Catat Transaksi Langsung</h2>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">Catat setoran langsung (otomatis disetujui) atau penarikan tabungan anak.</p>
+          </div>
+
+          <div class="clay-card p-6">
+            <form id="parent-trx-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Anak</label>
+                <select id="trx-child" required class="clay-input w-full px-4 py-3 text-sm font-bold">
+                  ${children.map(c => `<option value="${c.id_user}">${escapeHTML(c.nama_lengkap)} (Saldo: ${formatRupiah(calcChildBalance(state.db.transactions, c.id_user))})</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Jenis Transaksi</label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="trx_jenis" value="SETORAN" checked class="peer hidden" />
+                    <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-emeraldBrand peer-checked:bg-emerald-50 peer-checked:text-emeraldBrand text-center text-xs font-extrabold transition">
+                      + Setoran Langsung
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="trx_jenis" value="PENARIKAN" class="peer hidden" />
+                    <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-coral peer-checked:bg-rose-50 peer-checked:text-coral text-center text-xs font-extrabold transition">
+                      - Penarikan
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nominal (Rp)</label>
+                <input type="number" id="trx-nominal" min="500" step="500" required placeholder="Contoh: 50000"
+                  class="clay-input w-full px-4 py-3 text-base font-extrabold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Keterangan</label>
+                <input type="text" id="trx-ket" required placeholder="Contoh: Hadiah nilai bagus / Beli sepatu sekolah"
+                  class="clay-input w-full px-4 py-3 text-sm font-medium" />
+              </div>
+              <button type="submit" class="clay-btn-blue w-full py-3.5 rounded-2xl text-white font-display font-extrabold text-sm active:scale-95 transition">
+                Simpan Transaksi
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('parent-trx-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id_anak = document.getElementById('trx-child').value;
+        const jenis = document.querySelector('input[name="trx_jenis"]:checked').value;
+        const nominal = Number(document.getElementById('trx-nominal').value);
+        const keterangan = document.getElementById('trx-ket').value.trim();
+
+        setLoading(true, 'Menyimpan transaksi...');
+        const res = await callGAS('addTransaction', {
+          id_anak, jenis, nominal, keterangan,
+          diajukan_oleh: 'ORANG_TUA',
+          catatan_ortu: 'Dicatat langsung oleh Orang Tua'
+        });
+        setLoading(false);
+        if (res.success) {
+          if (res.data) state.db = res.data;
+          showToast(res.message);
+          renderApp();
+        } else {
+          showToast(res.message || 'Gagal mencatat transaksi', 'error');
+        }
+      });
+    }
+
+    function renderParentLaporan(container) {
+      const children = state.db.users.filter(u => u.role === 'ANAK');
+      const filtered = state.db.transactions.filter(t => {
+        if (state.filters.childId !== 'ALL' && t.id_anak !== state.filters.childId) return false;
+        if (state.filters.type !== 'ALL' && t.jenis !== state.filters.type) return false;
+        if (state.filters.status !== 'ALL' && t.status !== state.filters.status) return false;
+        return true;
+      });
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-display text-2xl font-black text-slateDeep">Laporan & Riwayat Transaksi</h2>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">Pantau perbandingan saldo dan seluruh riwayat tabungan keluarga.</p>
+          </div>
+
+          <div class="clay-card p-5">
+            <h3 class="font-display text-base font-extrabold text-slateDeep mb-3">Perbandingan Saldo Tabungan Anak</h3>
+            <div class="h-56 w-full">
+              <canvas id="parent-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="clay-card p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <select onchange="updateFilter('childId', this.value)" class="clay-input px-3.5 py-2.5 text-xs font-bold">
+              <option value="ALL" ${state.filters.childId === 'ALL' ? 'selected' : ''}>Semua Anak</option>
+              ${children.map(c => `<option value="${c.id_user}" ${state.filters.childId === c.id_user ? 'selected' : ''}>${escapeHTML(c.nama_lengkap)}</option>`).join('')}
+            </select>
+            <select onchange="updateFilter('type', this.value)" class="clay-input px-3.5 py-2.5 text-xs font-bold">
+              <option value="ALL" ${state.filters.type === 'ALL' ? 'selected' : ''}>Semua Jenis</option>
+              <option value="SETORAN" ${state.filters.type === 'SETORAN' ? 'selected' : ''}>Setoran</option>
+              <option value="PENARIKAN" ${state.filters.type === 'PENARIKAN' ? 'selected' : ''}>Penarikan</option>
+            </select>
+            <select onchange="updateFilter('status', this.value)" class="clay-input px-3.5 py-2.5 text-xs font-bold">
+              <option value="ALL" ${state.filters.status === 'ALL' ? 'selected' : ''}>Semua Status</option>
+              <option value="DISETUJUI" ${state.filters.status === 'DISETUJUI' ? 'selected' : ''}>Disetujui</option>
+              <option value="MENUNGGU" ${state.filters.status === 'MENUNGGU' ? 'selected' : ''}>Menunggu</option>
+              <option value="DITOLAK" ${state.filters.status === 'DITOLAK' ? 'selected' : ''}>Ditolak</option>
+            </select>
+          </div>
+
+          <div class="clay-card divide-y divide-slate-100 overflow-hidden">
+            ${filtered.length === 0 ? `
+              <div class="p-8 text-center text-sm text-slate-500 font-medium">Tidak ada transaksi yang sesuai filter.</div>
+            ` : filtered.map(t => `
+              <div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${t.jenis === 'SETORAN' ? 'bg-emerald-100 text-emeraldBrand' : 'bg-rose-100 text-coral'}">
+                    <i data-lucide="${t.jenis === 'SETORAN' ? 'arrow-down-left' : 'arrow-up-right'}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-extrabold text-slateDeep truncate">${escapeHTML(t.nama_anak)} • <span class="font-medium text-slate-600">${escapeHTML(t.keterangan)}</span></p>
+                    <p class="text-xs text-slate-400 font-semibold mt-0.5">${formatDateShort(t.tanggal)} ${t.catatan_ortu ? '• ' + escapeHTML(t.catatan_ortu) : ''}</p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-display text-sm font-black ${t.jenis === 'SETORAN' ? 'text-emeraldBrand' : 'text-coral'}">
+                    ${t.jenis === 'SETORAN' ? '+' : '-'}${formatRupiah(t.nominal)}
+                  </p>
+                  <div class="mt-1">${getStatusBadge(t.status)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const ctx = document.getElementById('parent-chart');
+      if (ctx) {
+        state.chartInstances.parent = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: children.map(c => c.nama_panggilan || c.nama_lengkap),
+            datasets: [{
+              label: 'Saldo Tabungan (Rp)',
+              data: children.map(c => calcChildBalance(state.db.transactions, c.id_user)),
+              backgroundColor: ['#10B981', '#2563EB', '#F59E0B', '#F43F5E'],
+              borderRadius: 12,
+              maxBarThickness: 56
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#F1F5F9' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+    }
+
+    window.updateFilter = function(key, val) {
+      state.filters[key] = val;
+      renderApp();
+    };
+
+    function renderParentLencana(container) {
+      const children = state.db.users.filter(u => u.role === 'ANAK');
+      container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="clay-card p-6 h-fit">
+            <h2 class="font-display text-xl font-extrabold text-slateDeep mb-1">Berikan Lencana Penghargaan</h2>
+            <p class="text-xs text-slate-500 mb-4">Apresiasi semangat menabung anak dengan lencana pencapaian.</p>
+            <form id="give-badge-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Anak</label>
+                <select id="badge-child" required class="clay-input w-full px-4 py-3 text-sm font-bold">
+                  ${children.map(c => `<option value="${c.id_user}">${escapeHTML(c.nama_lengkap)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Ikon & Preset Lencana</label>
+                <div class="grid grid-cols-3 gap-2.5">
+                  ${BADGE_PRESETS.map((b, i) => `
+                    <label class="cursor-pointer">
+                      <input type="radio" name="badge_preset" value="${b.icon}|${b.label}" ${i === 0 ? 'checked' : ''} class="peer hidden" onchange="document.getElementById('badge-name').value='${b.label}'" />
+                      <div class="p-3 rounded-2xl border-2 border-slate-200 peer-checked:border-ochre peer-checked:bg-amber-50 text-center transition">
+                        <i data-lucide="${b.icon}" class="w-5 h-5 mx-auto text-ochre mb-1"></i>
+                        <p class="text-[11px] font-bold text-slate-700 truncate">${b.label}</p>
+                      </div>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lencana</label>
+                <input type="text" id="badge-name" value="${BADGE_PRESETS[0].label}" required class="clay-input w-full px-4 py-2.5 text-sm font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pesan / Deskripsi</label>
+                <input type="text" id="badge-desc" required placeholder="Contoh: Hebat sudah menabung rutin!" class="clay-input w-full px-4 py-2.5 text-sm font-medium" />
+              </div>
+              <button type="submit" class="clay-btn-gold w-full py-3.5 rounded-2xl text-white font-display font-extrabold text-sm active:scale-95 transition">
+                Kirim Lencana Penghargaan
+              </button>
+            </form>
+          </div>
+
+          <div class="clay-card p-6">
+            <h3 class="font-display text-lg font-extrabold text-slateDeep mb-4">Lencana yang Telah Diberikan</h3>
+            <div class="space-y-3">
+              ${state.db.badges.length === 0 ? `<p class="text-sm text-slate-500 text-center py-6">Belum ada lencana diberikan.</p>` : state.db.badges.map(b => {
+                const child = state.db.users.find(u => u.id_user === b.id_anak);
+                return `
+                  <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl clay-btn-gold text-white flex items-center justify-center shrink-0">
+                      <i data-lucide="${b.ikon || 'star'}" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-extrabold text-slateDeep">${escapeHTML(b.nama_lencana)} <span class="text-xs font-bold text-amber-700">• ${escapeHTML(child ? child.nama_panggilan : 'Anak')}</span></p>
+                      <p class="text-xs text-slate-600 font-medium">${escapeHTML(b.deskripsi)}</p>
+                      <p class="text-[11px] text-slate-400 font-semibold mt-0.5">${formatDateShort(b.tanggal_diberikan)}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('give-badge-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id_anak = document.getElementById('badge-child').value;
+        const presetVal = document.querySelector('input[name="badge_preset"]:checked').value.split('|');
+        const ikon = presetVal[0];
+        const nama_lencana = document.getElementById('badge-name').value.trim();
+        const deskripsi = document.getElementById('badge-desc').value.trim();
+
+        setLoading(true, 'Mengirim lencana...');
+        const res = await callGAS('giveBadge', { id_anak, ikon, nama_lencana, deskripsi });
+        setLoading(false);
+        if (res.success) {
+          if (res.data) state.db = res.data;
+          showToast(res.message);
+          renderApp();
+        } else {
+          showToast(res.message || 'Gagal mengirim lencana', 'error');
+        }
+      });
+    }
+
+    function renderParentKelola(container) {
+      const children = state.db.users.filter(u => u.role === 'ANAK');
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="clay-card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="font-display text-xl font-extrabold text-slateDeep">Kelola Akun Anak</h2>
+                <p class="text-xs text-slate-500">Tambah, edit, atau reset password akun anak.</p>
+              </div>
+              <button onclick="openChildFormModal()" class="clay-btn-blue px-4 py-2.5 rounded-2xl text-white text-xs font-extrabold flex items-center gap-1.5 active:scale-95 transition">
+                <i data-lucide="user-plus" class="w-4 h-4"></i> Tambah Anak
+              </button>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${children.map(c => `
+                <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3.5">
+                    ${getAvatarHTML(c, 'w-12 h-12', 'text-sm')}
+                    <div>
+                      <p class="font-display font-extrabold text-base text-slateDeep">${escapeHTML(c.nama_lengkap)} <span class="text-xs font-semibold text-slate-500">(${escapeHTML(c.nama_panggilan)})</span></p>
+                      <p class="text-xs text-slate-500 font-medium">Username: <b>${escapeHTML(c.username)}</b> • Target: ${formatRupiah(c.target_tabungan)}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="openChildFormModal('${c.id_user}')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Edit</button>
+                    <button onclick="openResetPasswordModal('${c.id_user}', '${escapeHTML(c.nama_panggilan)}')" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold">Reset Password</button>
+                    <button onclick="openDeleteChildModal('${c.id_user}', '${escapeHTML(c.nama_lengkap)}')" class="px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-coral text-xs font-bold">Hapus</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="clay-card p-6">
+              <h3 class="font-display text-lg font-extrabold text-slateDeep mb-4">Profil & Ikon Keluarga</h3>
+              <div class="flex items-center gap-4 mb-4">
+                <div class="relative">
+                  ${getBrandIconHTML('w-16 h-16')}
+                  <label class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full clay-btn-blue text-white flex items-center justify-center cursor-pointer border-2 border-white">
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                    <input type="file" accept="image/*" class="hidden" onchange="handleFamilyPhotoUpload(event)" />
+                  </label>
+                </div>
+                <div class="min-w-0">
+                  <p class="font-display font-extrabold text-base text-slateDeep truncate">${escapeHTML(state.db.familyProfile.nama_keluarga)}</p>
+                  <p class="text-xs text-slate-500">Ikon keluarga di header & beranda</p>
+                  ${state.db.familyProfile.foto_keluarga ? `
+                    <button type="button" onclick="resetFamilyPhoto()" class="mt-1 text-[11px] font-bold text-coral hover:underline">Kembalikan ke Ilustrasi Keluarga</button>
+                  ` : ''}
+                </div>
+              </div>
+              <form id="family-profile-form" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Keluarga</label>
+                  <input type="text" id="fam-name" value="${escapeHTML(state.db.familyProfile.nama_keluarga)}" required class="clay-input w-full px-4 py-2.5 text-sm font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Motto Menabung</label>
+                  <input type="text" id="fam-motto" value="${escapeHTML(state.db.familyProfile.motto)}" required class="clay-input w-full px-4 py-2.5 text-sm font-medium" />
+                </div>
+                <button type="submit" class="clay-btn-blue w-full py-3 rounded-2xl text-white font-bold text-xs active:scale-95 transition">Simpan Profil Keluarga</button>
+              </form>
+            </div>
+
+            <div class="clay-card p-6">
+              <h3 class="font-display text-lg font-extrabold text-slateDeep mb-4">Profil Orang Tua</h3>
+              <div class="flex items-center gap-4 mb-4">
+                <div class="relative">
+                  ${getAvatarHTML(state.session, 'w-16 h-16', 'text-xl')}
+                  <label class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full clay-btn-blue text-white flex items-center justify-center cursor-pointer border-2 border-white">
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                    <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+                  </label>
+                </div>
+                <div>
+                  <p class="font-display font-extrabold text-base text-slateDeep">${escapeHTML(state.session.nama_lengkap)}</p>
+                  <p class="text-xs text-slate-500">Klik ikon kamera untuk unggah foto</p>
+                  ${state.session.foto_profil ? `
+                    <button type="button" onclick="removeProfilePhoto()" class="mt-1 text-[11px] font-bold text-coral hover:underline">Hapus Foto (Pakai Ilustrasi)</button>
+                  ` : ''}
+                </div>
+              </div>
+              <form id="parent-profile-form" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Panggilan</label>
+                  <input type="text" id="parent-nick" value="${escapeHTML(state.session.nama_panggilan)}" required class="clay-input w-full px-4 py-2.5 text-sm font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Password Baru (Opsional)</label>
+                  <input type="password" id="parent-new-pass" placeholder="Kosongkan jika tidak ganti" class="clay-input w-full px-4 py-2.5 text-sm" />
+                </div>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-slateDeep hover:bg-slate-800 text-white font-bold text-xs active:scale-95 transition">Update Profil Saya</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('family-profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        setLoading(true, 'Menyimpan...');
+        const res = await callGAS('updateFamilyProfile', {
+          nama_keluarga: document.getElementById('fam-name').value,
+          motto: document.getElementById('fam-motto').value
+        });
+        setLoading(false);
+        if (res.success) {
+          if (res.data) state.db = res.data;
+          showToast(res.message);
+          renderApp();
+        }
+      });
+
+      document.getElementById('parent-profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        setLoading(true, 'Memperbarui profil...');
+        const res = await callGAS('updateProfile', {
+          id_user: state.session.id_user,
+          nama_panggilan: document.getElementById('parent-nick').value,
+          new_password: document.getElementById('parent-new-pass').value || undefined
+        });
+        setLoading(false);
+        if (res.success) {
+          if (res.user) saveSession(res.user);
+          if (res.data) state.db = res.data;
+          showToast(res.message);
+          renderApp();
+        }
+      });
+    }
+
+    window.openChildFormModal = function(id_user = '') {
+      const child = id_user ? state.db.users.find(u => u.id_user === id_user) : null;
+      const currentPreset = (child && child.avatar_preset) || 'girl_hijab';
+      openModal(`
+        <div class="p-6 max-h-[90vh] overflow-y-auto">
+          <h3 class="font-display text-xl font-extrabold text-slateDeep mb-4">${child ? 'Edit Data & Foto Anak' : 'Tambah Akun Anak Baru'}</h3>
+          <form id="child-modal-form" class="space-y-3.5">
+            <input type="hidden" id="cm-id" value="${child ? child.id_user : ''}" />
+            <input type="hidden" id="cm-photo" value="${child && child.foto_profil ? child.foto_profil : ''}" />
+            <div class="flex items-center gap-4 pb-2 border-b border-slate-100">
+              <div id="cm-avatar-preview" class="w-16 h-16 rounded-full overflow-hidden border-[3px] border-white shadow-md shrink-0 bg-white">
+                ${child && child.foto_profil ? `<img src="${child.foto_profil}" class="w-full h-full object-cover" />` : getIllustrationSVG(currentPreset)}
+              </div>
+              <div class="space-y-1.5">
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-royal text-xs font-bold cursor-pointer">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i> Unggah Foto Anak
+                  <input type="file" accept="image/*" class="hidden" onchange="handleChildModalPhoto(event)" />
+                </label>
+                <p class="text-[11px] text-slate-400">Atau pilih ilustrasi avatar di bawah:</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              ${AVATAR_PRESETS.map(p => `
+                <label class="cursor-pointer text-center">
+                  <input type="radio" name="cm_preset" value="${p.id}" ${currentPreset === p.id ? 'checked' : ''} class="peer hidden" onchange="selectChildModalPreset('${p.id}')" />
+                  <div class="p-1.5 rounded-2xl border-2 border-slate-200 peer-checked:border-emeraldBrand peer-checked:bg-emerald-50 transition">
+                    <div class="w-11 h-11 mx-auto rounded-full overflow-hidden">${getIllustrationSVG(p.id)}</div>
+                    <p class="text-[10px] font-bold text-slate-600 mt-1 truncate">${p.label}</p>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap</label>
+              <input type="text" id="cm-fullname" value="${child ? escapeHTML(child.nama_lengkap) : ''}" required class="clay-input w-full px-4 py-2.5 text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Panggilan</label>
+              <input type="text" id="cm-nick" value="${child ? escapeHTML(child.nama_panggilan) : ''}" required class="clay-input w-full px-4 py-2.5 text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Username Login Anak</label>
+              <input type="text" id="cm-user" value="${child ? escapeHTML(child.username) : ''}" required class="clay-input w-full px-4 py-2.5 text-sm font-semibold" />
+            </div>
+            ${!child ? `
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Password Awal</label>
+                <input type="text" id="cm-pass" value="edudigital" required class="clay-input w-full px-4 py-2.5 text-sm font-semibold" />
+              </div>
+            ` : ''}
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Target Tabungan (Rp)</label>
+              <input type="number" id="cm-target" value="${child ? child.target_tabungan : 500000}" min="0" step="10000" required class="clay-input w-full px-4 py-2.5 text-sm font-bold" />
+            </div>
+            <div class="flex gap-2.5 pt-2">
+              <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-2xl bg-slate-100 text-slate-600 font-bold text-xs">Batal</button>
+              <button type="submit" class="clay-btn-blue flex-1 py-3 rounded-2xl text-white font-bold text-xs">Simpan</button>
+            </div>
+          </form>
+        </div>
+      `);
+
+      document.getElementById('child-modal-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        setLoading(true, 'Menyimpan data anak...');
+        const selectedPreset = document.querySelector('input[name="cm_preset"]:checked');
+        const payload = {
+          id_user: document.getElementById('cm-id').value || undefined,
+          nama_lengkap: document.getElementById('cm-fullname').value,
+          nama_panggilan: document.getElementById('cm-nick').value,
+          username: document.getElementById('cm-user').value,
+          target_tabungan: Number(document.getElementById('cm-target').value),
+          avatar_preset: selectedPreset ? selectedPreset.value : 'kids_duo',
+          foto_profil: document.getElementById('cm-photo').value
+        };
+        const passEl = document.getElementById('cm-pass');
+        if (passEl) payload.password = passEl.value;
+
+        const res = await callGAS('saveChild', payload);
+        setLoading(false);
+        if (res.success) {
+          if (res.data) state.db = res.data;
+          closeModal();
+          showToast(res.message);
+          renderApp();
+        } else {
+          showToast(res.message || 'Gagal menyimpan', 'error');
+        }
+      });
+    };
+
+    window.handleChildModalPhoto = async function(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const base64 = await compressImageToBase64(file);
+        document.getElementById('cm-photo').value = base64;
+        document.getElementById('cm-avatar-preview').innerHTML = `<img src="${base64}" class="w-full h-full object-cover" />`;
+        showToast('Foto anak siap disimpan!');
+      } catch (err) {
+        showToast(err.message || 'Gagal memproses gambar', 'error');
+      }
+    };
+
+    window.selectChildModalPreset = function(presetId) {
+      document.getElementById('cm-photo').value = '';
+      document.getElementById('cm-avatar-preview').innerHTML = getIllustrationSVG(presetId);
+    };
+
+    window.openResetPasswordModal = function(id_user, nama) {
+      openModal(`
+        <div class="p-6">
+          <h3 class="font-display text-xl font-extrabold text-slateDeep mb-1">Reset Password ${nama}</h3>
+          <p class="text-xs text-slate-500 mb-4">Masukkan password baru untuk akun anak ini.</p>
+          <form id="reset-pass-form" class="space-y-4">
+            <input type="text" id="rp-new" required placeholder="Password baru..." class="clay-input w-full px-4 py-3 text-sm font-bold" />
+            <div class="flex gap-2.5">
+              <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-2xl bg-slate-100 text-slate-600 font-bold text-xs">Batal</button>
+              <button type="submit" class="clay-btn-gold flex-1 py-3 rounded-2xl text-white font-bold text-xs">Reset Password</button>
+            </div>
+          </form>
+        </div>
+      `);
+      document.getElementById('reset-pass-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        setLoading(true, 'Mereset password...');
+        const res = await callGAS('resetChildPassword', { id_user, new_password: document.getElementById('rp-new').value });
+        setLoading(false);
+        if (res.success) {
+          if (res.data) state.db = res.data;
+          closeModal();
+          showToast(res.message);
+        } else {
+          showToast(res.message || 'Gagal reset', 'error');
+        }
+      });
+    };
+
+    window.openDeleteChildModal = function(id_user, nama) {
+      openModal(`
+        <div class="p-6 text-center">
+          <h3 class="font-display text-xl font-extrabold text-slateDeep">Hapus Akun ${nama}?</h3>
+          <p class="text-xs text-slate-500 mt-1">Seluruh riwayat transaksi dan lencana anak ini juga akan dihapus.</p>
+          <div class="flex gap-2.5 mt-5">
+            <button onclick="closeModal()" class="flex-1 py-3 rounded-2xl bg-slate-100 text-slate-600 font-bold text-xs">Batal</button>
+            <button onclick="confirmDeleteChild('${id_user}')" class="clay-btn-coral flex-1 py-3 rounded-2xl text-white font-bold text-xs">Ya, Hapus</button>
+          </div>
+        </div>
+      `);
+    };
+
+    window.confirmDeleteChild = async function(id_user) {
+      closeModal();
+      setLoading(true, 'Menghapus akun...');
+      const res = await callGAS('deleteChild', { id_user });
+      setLoading(false);
+      if (res.success) {
+        if (res.data) state.db = res.data;
+        showToast(res.message);
+        renderApp();
+      }
+    };
+
+    // =========================================================================
+    // FITUR ROLE ANAK (PESERTA)
+    // =========================================================================
+    function renderChildDashboard(container) {
+      const myId = state.session.id_user;
+      const balance = calcChildBalance(state.db.transactions, myId);
+      const target = Number(state.session.target_tabungan) || 0;
+      const pct = target > 0 ? Math.min(100, Math.round((balance / target) * 100)) : 0;
+      const myBadges = state.db.badges.filter(b => b.id_anak === myId);
+      const myPending = state.db.transactions.filter(t => t.id_anak === myId && t.status === 'MENUNGGU').length;
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- Hero Saldo Anak 3D -->
+          <div class="clay-hero-emerald p-6 sm:p-7 text-white relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-white/15"></div>
+            <div class="absolute -bottom-10 left-1/4 w-28 h-28 rounded-full bg-white/10"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="flex items-center gap-3.5">
+                  ${getAvatarHTML(state.session, 'w-14 h-14', 'text-xl')}
+                  <div>
+                    <p class="text-emerald-100 text-xs font-bold">Assalamu'alaikum,</p>
+                    <h2 class="font-display text-2xl font-black leading-tight">${escapeHTML(state.session.nama_panggilan || state.session.nama_lengkap)}</h2>
+                  </div>
+                </div>
+                <button onclick="switchTab('setor')" class="px-4 py-3 rounded-2xl bg-white text-emeraldBrand font-extrabold text-xs shadow-md active:scale-95 transition flex items-center gap-1.5 shrink-0">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i> Ajukan Setoran
+                </button>
+              </div>
+
+              <p class="text-emerald-100 text-xs font-bold uppercase tracking-wider">Saldo Tabunganku</p>
+              <p class="font-display text-4xl font-black tracking-tight mt-0.5">${formatRupiah(balance)}</p>
+
+              ${target > 0 ? `
+                <div class="mt-5 bg-white/20 backdrop-blur-xs rounded-2xl p-4 border border-white/30">
+                  <div class="flex justify-between text-xs font-extrabold mb-1.5">
+                    <span>Target Impianku: ${formatRupiah(target)}</span>
+                    <span>${pct}%</span>
+                  </div>
+                  <div class="w-full h-3 bg-black/20 rounded-full overflow-hidden">
+                    <div class="h-full bg-amber-300 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Ringkasan Cepat -->
+          <div class="grid grid-cols-2 gap-4">
+            <div onclick="switchTab('riwayat')" class="clay-card p-5 cursor-pointer hover:scale-[1.01] transition">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 text-ochre flex items-center justify-center mb-2.5">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <p class="text-xs text-slate-500 font-bold">Setoran Menunggu</p>
+              <p class="font-display text-2xl font-black text-slateDeep">${myPending}</p>
+            </div>
+            <div onclick="switchTab('lencana')" class="clay-card p-5 cursor-pointer hover:scale-[1.01] transition">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 text-ochre flex items-center justify-center mb-2.5">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <p class="text-xs text-slate-500 font-bold">Lencanaku</p>
+              <p class="font-display text-2xl font-black text-slateDeep">${myBadges.length}</p>
+            </div>
+          </div>
+
+          <!-- Lencana Terbaru -->
+          <div class="clay-card p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <h3 class="font-display text-base font-extrabold text-slateDeep">Lencana Pencapaian Terbaru</h3>
+              <button onclick="switchTab('lencana')" class="text-xs font-extrabold text-emeraldBrand hover:underline">Lihat Semua &rarr;</button>
+            </div>
+            ${myBadges.length === 0 ? `
+              <p class="text-xs text-slate-500 text-center py-5 font-medium">Belum ada lencana. Yuk rajin menabung agar dapat penghargaan dari Orang Tua!</p>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                ${myBadges.slice(0, 2).map(b => `
+                  <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl clay-btn-gold text-white flex items-center justify-center shrink-0">
+                      <i data-lucide="${b.ikon || 'star'}" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-sm font-extrabold text-slateDeep truncate">${escapeHTML(b.nama_lencana)}</p>
+                      <p class="text-xs text-slate-600 font-medium truncate">${escapeHTML(b.deskripsi)}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChildSetor(container) {
+      container.innerHTML = `
+        <div class="max-w-lg mx-auto space-y-5">
+          <div>
+            <h2 class="font-display text-2xl font-black text-slateDeep">Ajukan Catatan Setoran</h2>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">Catat uang yang kamu tabung hari ini agar divalidasi oleh Orang Tua.</p>
+          </div>
+
+          <div class="clay-card p-6">
+            <form id="child-setor-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Jumlah Setoran (Rp)</label>
+                <input type="number" id="cs-nominal" min="500" step="500" required placeholder="Contoh: 20000"
+                  class="clay-input w-full px-4 py-3.5 font-display text-xl font-black text-emeraldBrand" />
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${[5000, 10000, 20000, 50000].map(val => `
+                  <button type="button" onclick="document.getElementById('cs-nominal').value=${val}"
+                    class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emeraldBrand text-xs font-extrabold border border-emerald-200 active:scale-95 transition">
+                    +${formatRupiah(val)}
+                  </button>
+                `).join('')}
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Keterangan</label>
+                <input type="text" id="cs-ket" required placeholder="Contoh: Sisa uang jajan sekolah"
+                  class="clay-input w-full px-4 py-3 text-sm font-medium" />
+              </div>
+              <button type="submit" class="clay-btn-emerald w-full py-3.5 rounded-2xl text-white font-display font-extrabold text-sm active:scale-95 transition flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i> Kirim ke Orang Tua
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('child-setor-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nominal = Number(document.getElementById('cs-nominal').value);
+        const keterangan = document.getElementById('cs-ket').value.trim();
+
+        setLoading(true, 'Mengirim pengajuan...');
+        const res = await callGAS('addTransaction', {
+          id_anak: state.session.id_user,
+          jenis: 'SETORAN',
+          nominal,
+          keterangan,
+          diajukan_oleh: 'ANAK'
+        });
+        setLoading(false);
+        if (res.success) {
+          if (res.data) state.db = res.data;
+          showToast(res.message);
+          state.activeTab = 'riwayat';
+          renderApp();
+        } else {
+          showToast(res.message || 'Gagal mengirim setoran', 'error');
+        }
+      });
+    }
+
+    function renderChildRiwayat(container) {
+      const myTrx = state.db.transactions.filter(t => t.id_anak === state.session.id_user);
+      const approvedChrono = [...myTrx]
+        .filter(t => t.status === 'DISETUJUI')
+        .sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
+
+      let running = 0;
+      const chartLabels = [];
+      const chartData = [];
+      approvedChrono.forEach(t => {
+        running += t.jenis === 'SETORAN' ? Number(t.nominal) : -Number(t.nominal);
+        chartLabels.push(formatDateShort(t.tanggal));
+        chartData.push(running);
+      });
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-display text-2xl font-black text-slateDeep">Riwayat & Perkembangan</h2>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">Lihat grafik pertumbuhan saldomu dan status pengajuan setoran.</p>
+          </div>
+
+          <div class="clay-card p-5">
+            <h3 class="font-display text-base font-extrabold text-slateDeep mb-3">Grafik Pertumbuhan Saldoku</h3>
+            <div class="h-52 w-full">
+              <canvas id="child-chart"></canvas>
+            </div>
+          </div>
+
+          <div class="clay-card divide-y divide-slate-100 overflow-hidden">
+            ${myTrx.length === 0 ? `
+              <div class="p-8 text-center text-sm text-slate-500 font-medium">Belum ada riwayat transaksi.</div>
+            ` : myTrx.map(t => `
+              <div class="p-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${t.jenis === 'SETORAN' ? 'bg-emerald-100 text-emeraldBrand' : 'bg-rose-100 text-coral'}">
+                    <i data-lucide="${t.jenis === 'SETORAN' ? 'arrow-down-left' : 'arrow-up-right'}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-extrabold text-slateDeep truncate">${escapeHTML(t.keterangan)}</p>
+                    <p class="text-xs text-slate-400 font-semibold mt-0.5">${formatDateShort(t.tanggal)} ${t.catatan_ortu ? '• Catatan: ' + escapeHTML(t.catatan_ortu) : ''}</p>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-display text-sm font-black ${t.jenis === 'SETORAN' ? 'text-emeraldBrand' : 'text-coral'}">
+                    ${t.jenis === 'SETORAN' ? '+' : '-'}${formatRupiah(t.nominal)}
+                  </p>
+                  <div class="mt-1">${getStatusBadge(t.status)}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const ctx = document.getElementById('child-chart');
+      if (ctx) {
+        state.chartInstances.child = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: chartLabels.length ? chartLabels : ['Mulai'],
+            datasets: [{
+              label: 'Saldo (Rp)',
+              data: chartData.length ? chartData : [0],
+              borderColor: '#10B981',
+              backgroundColor: 'rgba(16, 185, 129, 0.14)',
+              fill: true,
+              tension: 0.35,
+              pointBackgroundColor: '#10B981',
+              pointRadius: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#F1F5F9' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+    }
+
+    function renderChildLencana(container) {
+      const myBadges = state.db.badges.filter(b => b.id_anak === state.session.id_user);
+      container.innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <h2 class="font-display text-2xl font-black text-slateDeep">Koleksi Lencanaku</h2>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">Penghargaan spesial dari Orang Tua atas semangat menabungmu!</p>
+          </div>
+          ${myBadges.length === 0 ? `
+            <div class="clay-card p-10 text-center">
+              <div class="w-16 h-16 rounded-3xl bg-amber-100 text-ochre mx-auto flex items-center justify-center mb-3">
+                <i data-lucide="award" class="w-8 h-8"></i>
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-slateDeep">Belum Ada Lencana</h3>
+              <p class="text-xs text-slate-500 mt-1">Ayo menabung lebih rajin untuk mengumpulkan lencana pertamamu!</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${myBadges.map(b => `
+                <div class="clay-card p-6 text-center border-2 border-amber-200/70">
+                  <div class="w-16 h-16 rounded-3xl clay-btn-gold text-white mx-auto flex items-center justify-center mb-3.5">
+                    <i data-lucide="${b.ikon || 'star'}" class="w-8 h-8"></i>
+                  </div>
+                  <h4 class="font-display font-extrabold text-base text-slateDeep">${escapeHTML(b.nama_lencana)}</h4>
+                  <p class="text-xs text-slate-600 font-medium mt-1">${escapeHTML(b.deskripsi)}</p>
+                  <p class="text-[11px] text-amber-600 font-extrabold mt-3">${formatDateShort(b.tanggal_diberikan)}</p>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderChildProfil(container) {
+      const currentPreset = state.session.avatar_preset || 'kids_duo';
+      container.innerHTML = `
+        <div class="max-w-lg mx-auto space-y-5">
+          <div>
+            <h2 class="font-display text-2xl font-black text-slateDeep">Profilku</h2>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">Ganti foto profil, pilih ilustrasi avatar, ubah target tabungan, atau passwordmu.</p>
+          </div>
+
+          <div class="clay-card p-6">
+            <!-- Upload Foto Profil -->
+            <div class="flex flex-col items-center text-center pb-6 border-b border-slate-100">
+              <div class="relative">
+                ${getAvatarHTML(state.session, 'w-24 h-24', 'text-3xl')}
+                <label class="absolute bottom-0 right-0 w-9 h-9 rounded-full clay-btn-emerald text-white flex items-center justify-center cursor-pointer border-2 border-white active:scale-95 transition">
+                  <i data-lucide="camera" class="w-4 h-4"></i>
+                  <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+                </label>
+              </div>
+              <h3 class="font-display font-extrabold text-lg text-slateDeep mt-3">${escapeHTML(state.session.nama_lengkap)}</h3>
+              <p class="text-xs text-slate-500 font-bold">@${escapeHTML(state.session.username)}</p>
+              <div class="flex flex-wrap items-center justify-center gap-2 mt-3.5">
+                <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emeraldBrand text-xs font-extrabold cursor-pointer border border-emerald-200 active:scale-95 transition">
+                  <i data-lucide="upload" class="w-4 h-4"></i> Unggah Foto dari Perangkat
+                  <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)" />
+                </label>
+                ${state.session.foto_profil ? `
+                  <button type="button" onclick="removeProfilePhoto()" class="px-3.5 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-coral text-xs font-extrabold border border-rose-200 active:scale-95 transition">
+                    Hapus Foto
+                  </button>
+                ` : ''}
+              </div>
+
+              <!-- Pilih Ilustrasi Avatar Bawaan -->
+              <div class="w-full mt-5 pt-4 border-t border-slate-100">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Atau Pilih Avatar Ilustrasi</p>
+                <div class="grid grid-cols-4 gap-2">
+                  ${AVATAR_PRESETS.map(p => `
+                    <button type="button" onclick="selectAvatarPreset('${p.id}')"
+                      class="p-2 rounded-2xl border-2 transition active:scale-95 ${!state.session.foto_profil && currentPreset === p.id ? 'border-emeraldBrand bg-emerald-50' : 'border-slate-100 hover:border-slate-300 bg-white'}">
+                      <div class="w-11 h-11 mx-auto rounded-full overflow-hidden">${getIllustrationSVG(p.id)}</div>
+                      <p class="text-[10px] font-bold text-slate-600 mt-1 truncate">${p.label}</p>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Edit Profil -->
+            <form id="child-profile-form" class="space-y-4 pt-5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Panggilan</label>
+                <input type="text" id="cp-nick" value="${escapeHTML(state.session.nama_panggilan)}" required class="clay-input w-full px-4 py-3 text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Target Tabungan Impianku (Rp)</label>
+                <input type="number" id="cp-target" value="${Number(state.session.target_tabungan) || 0}" min="0" step="10000" required class="clay-input w-full px-4 py-3 text-sm font-extrabold text-emeraldBrand" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Password Baru (Opsional)</label>
+                <input type="password" id="cp-pass" placeholder="Kosongkan jika tidak ingin mengganti password" class="clay-input w-full px-4 py-3 text-sm" />
+              </div>
+              <button type="submit" class="clay-btn-emerald w-full py-3.5 rounded-2xl text-white font-display font-extrabold text-sm active:scale-95 transition">
+                Simpan Perubahan Profil
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('child-profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        setLoading(true, 'Menyimpan profil...');
+        const res = await callGAS('updateProfile', {
+          id_user: state.session.id_user,
+          nama_panggilan: document.getElementById('cp-nick').value,
+          target_tabungan: Number(document.getElementById('cp-target').value),
+          new_password: document.getElementById('cp-pass').value || undefined
+        });
+        setLoading(false);
+        if (res.success) {
+          if (res.user) saveSession(res.user);
+          if (res.data) state.db = res.data;
+          showToast(res.message);
+          renderApp();
+        } else {
+          showToast(res.message || 'Gagal update profil', 'error');
+        }
+      });
+    }
+
+    // Handler Upload Foto Profil (Berlaku untuk Anak & Orang Tua)
+    window.handlePhotoUpload = async function(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        setLoading(true, 'Mengompresi & menyimpan foto...');
+        const base64 = await compressImageToBase64(file);
+        const res = await callGAS('updateProfile', {
+          id_user: state.session.id_user,
+          foto_profil: base64
+        });
+        setLoading(false);
+        if (res.success) {
+          if (res.user) saveSession(res.user);
+          if (res.data) state.db = res.data;
+          showToast('Foto profil berhasil diperbarui!');
+          renderApp();
+        } else {
+          showToast(res.message || 'Gagal menyimpan foto', 'error');
+        }
+      } catch (err) {
+        setLoading(false);
+        showToast(err.message || 'Gagal memproses gambar', 'error');
+      }
+    };
+
+    window.removeProfilePhoto = async function() {
+      setLoading(true, 'Menghapus foto...');
+      const res = await callGAS('updateProfile', {
+        id_user: state.session.id_user,
+        foto_profil: ''
+      });
+      setLoading(false);
+      if (res.success) {
+        if (res.user) saveSession(res.user);
+        if (res.data) state.db = res.data;
+        showToast('Foto dihapus, kembali ke avatar ilustrasi.');
+        renderApp();
+      }
+    };
+
+    window.selectAvatarPreset = async function(presetId) {
+      setLoading(true, 'Mengganti avatar...');
+      const res = await callGAS('updateProfile', {
+        id_user: state.session.id_user,
+        avatar_preset: presetId,
+        foto_profil: ''
+      });
+      setLoading(false);
+      if (res.success) {
+        if (res.user) saveSession(res.user);
+        if (res.data) state.db = res.data;
+        showToast('Avatar ilustrasi berhasil dipilih!');
+        renderApp();
+      }
+    };
+
+    window.handleFamilyPhotoUpload = async function(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        setLoading(true, 'Menyimpan ikon keluarga...');
+        const base64 = await compressImageToBase64(file);
+        const res = await callGAS('updateFamilyProfile', { foto_keluarga: base64 });
+        setLoading(false);
+        if (res.success) {
+          if (res.data) state.db = res.data;
+          showToast('Foto/ikon keluarga berhasil diperbarui!');
+          renderApp();
+        }
+      } catch (err) {
+        setLoading(false);
+        showToast(err.message || 'Gagal memproses gambar', 'error');
+      }
+    };
+
+    window.resetFamilyPhoto = async function() {
+      setLoading(true, 'Mengembalikan ilustrasi keluarga...');
+      const res = await callGAS('updateFamilyProfile', { foto_keluarga: '' });
+      setLoading(false);
+      if (res.success) {
+        if (res.data) state.db = res.data;
+        showToast('Ikon keluarga dikembalikan ke ilustrasi bawaan.');
+        renderApp();
+      }
+    };
+
+    // =========================================================================
+    // JALANKAN APLIKASI SAAT HALAMAN SIAP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
